@@ -1,0 +1,43 @@
+========================================================================
+LEVEL 3 - The Case Notebook (Restart Test + red herring)
+========================================================================
+RUN 1 - investigate, fall for the red herring, then retract it
+------------------------------------------------------------------------
+
+[You] Investigate the muddy footprints and rule out whoever you can.
+[Byte] calls recall_notes -> {}
+[Tool recall_notes] {"notes": [], "count": 0}
+[Byte] calls search_clue -> {'keyword': 'footprints'}
+[Tool search_clue] {"matches": [{"id": "C2", "text": "Muddy footprints (garden-style loam soil) were found beside the counter.", "source": "Forensic swab", "reliability": "medium"}], "count": 1}
+[Byte] calls save_note -> {'kind': 'hypothesis', 'text': 'RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.', 'source': 'Forensic swab (clue C2, medium reliability)', 'confidence': 0.4}
+[Tool save_note] {"saved": {"id": 1, "kind": "hypothesis", "text": "RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.", "source": "Forensic swab (clue C2, medium reliability)", "confidence": 0.4, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls check_alibi -> {'suspect': 'Gardener Gradient'}
+[Tool check_alibi] {"suspect": "Gardener Gradient", "place": "Garden", "confirmed_from": "12:00", "confirmed_until": "13:28", "source": "Sprinkler controller log"}
+[Byte] calls search_clue -> {'keyword': 'sprinkler'}
+[Tool search_clue] {"matches": [{"id": "C5", "text": "The sprinkler controller log shows the rose garden being watered continuously until 13:28 (Gardener Gradient's shift).", "source": "Sprinkler controller log", "reliability": "high"}], "count": 1}
+[Byte] calls retract_note -> {'note_id': 1, 'reason': 'Sprinkler controller log (C5, high reliability) confirms the Gardener watered the garden continuously until 13:28, and his alibi confirms him there. The footprints are loam soil anyone could track in; the physical evidence outranks a hunch.'}
+[Tool retract_note] {"retracted": {"id": 1, "kind": "hypothesis", "text": "RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.", "source": "Forensic swab (clue C2, medium reliability)", "confidence": 0.4, "status": "retracted", "retract_reason": "Sprinkler controller log (C5, high reliability) confirms the Gardener watered the garden continuously until 13:28, and his alibi confirms him there. The footprints are loam soil anyone could track in; the physical evidence outranks a hunch.", "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls save_note -> {'kind': 'suspect_status', 'text': 'Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.', 'source': 'Sprinkler controller log (C5)', 'confidence': 0.95}
+[Tool save_note] {"saved": {"id": 2, "kind": "suspect_status", "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.", "source": "Sprinkler controller log (C5)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls check_alibi -> {'suspect': 'Chef Tensor'}
+[Tool check_alibi] {"suspect": "Chef Tensor", "place": "Kitchen", "confirmed_from": "12:00", "confirmed_until": "13:35", "source": "Steam-room camera"}
+[Byte] calls save_note -> {'kind': 'suspect_status', 'text': 'Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.', 'source': 'Steam-room camera (C6)', 'confidence': 0.95}
+[Tool save_note] {"saved": {"id": 3, "kind": "suspect_status", "text": "Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.", "source": "Steam-room camera (C6)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] calls save_note -> {'kind': 'suspect_status', 'text': 'Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.', 'source': 'Class camera + QR log (C7)', 'confidence': 0.95}
+[Tool save_note] {"saved": {"id": 4, "kind": "suspect_status", "text": "Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.", "source": "Class camera + QR log (C7)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] Three suspects ruled out so far: Prof. Pixel, Chef Tensor and Gardener Gradient. The footprints were a red herring - hypothesis retracted with reason, not deleted. Notebook saved to disk; shutting down for the night.
+
+RUN 2 - brand-new process, notebook loaded from disk
+------------------------------------------------------------------------
+
+[You] Where did we leave off?
+[Byte] calls recall_notes -> {}
+[Tool recall_notes] {"notes": [{"id": 2, "kind": "suspect_status", "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.", "source": "Sprinkler controller log (C5)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}, {"id": 3, "kind": "suspect_status", "text": "Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.", "source": "Steam-room camera (C6)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}, {"id": 4, "kind": "suspect_status", "text": "Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.", "source": "Class camera + QR log (C7)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}], "count": 3}
+[Byte] Picking up from the notebook: three suspects are already ruled out -
+- Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window. (conf 0.95, Sprinkler controller log (C5))
+- Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window. (conf 0.95, Steam-room camera (C6))
+- Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window. (conf 0.95, Class camera + QR log (C7))
+Next step: check the remaining two (Janitor Epoch, Librarian Loss) against the 13:00-13:30 window. No old tool calls repeated - everything above came from disk.
+[proof] case-tool calls repeated after restart: 0

@@ -1,0 +1,94 @@
+========================================================================
+LEVEL 4 - The Grand Accusation + anonymous tip
+========================================================================
+The whole campus gathers. One line is spoken:
+
+[You] Agent Byte, who took the samosa tray? Show your evidence.
+[Byte] calls recall_notes -> {}
+[Tool recall_notes] {"notes": [{"id": 2, "kind": "suspect_status", "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.", "source": "Sprinkler controller log (C5)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}, {"id": 3, "kind": "suspect_status", "text": "Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.", "source": "Steam-room camera (C6)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}, {"id": 4, "kind": "suspect_status", "text": "Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.", "source": "Class camera + QR log (C7)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}], "count": 3}
+[Byte] calls search_clue -> {'keyword': 'time'}
+[Tool search_clue] {"matches": [{"id": "C1", "text": "Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.", "source": "Cafeteria CCTV", "reliability": "high"}], "count": 1}
+[Byte] calls save_note -> {'kind': 'clue', 'text': 'Theft window is 13:00-13:30 (CCTV froze 13:00, tray missing at 13:30).', 'source': 'Cafeteria CCTV (C1)', 'confidence': 0.9}
+[Tool save_note] {"saved": {"id": 5, "kind": "clue", "text": "Theft window is 13:00-13:30 (CCTV froze 13:00, tray missing at 13:30).", "source": "Cafeteria CCTV (C1)", "confidence": 0.9, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls search_clue -> {'keyword': 'cipher'}
+[Tool search_clue] {"matches": [{"id": "C3", "text": "A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH", "source": "Evidence bag #3", "reliability": "high"}], "count": 1}
+[Byte] calls decode_message -> {'text': 'FUXPEV OHDG WR D TXLHW SODFH', 'shift': 3}
+[Tool decode_message] {"cipher": "FUXPEV OHDG WR D TXLHW SODFH", "shift": 3, "decoded": "CRUMBS LEAD TO A QUIET PLACE"}
+[Byte] calls save_note -> {'kind': 'clue', 'text': "Decoded note: 'CRUMBS LEAD TO A QUIET PLACE'.", 'source': 'Evidence bag #3 (C3), decoded with decode_message', 'confidence': 0.9}
+[Tool save_note] {"saved": {"id": 6, "kind": "clue", "text": "Decoded note: 'CRUMBS LEAD TO A QUIET PLACE'.", "source": "Evidence bag #3 (C3), decoded with decode_message", "confidence": 0.9, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls search_clue -> {'keyword': 'crumbs'}
+[Tool search_clue] {"matches": [{"id": "C4", "text": "A trail of samosa crumbs leads from the counter to the Library Return Desk book-drop slot.", "source": "Photo evidence", "reliability": "high"}], "count": 1}
+[Byte] calls save_note -> {'kind': 'clue', 'text': 'Samosa crumb trail leads from counter to the Library Return Desk book-drop slot.', 'source': 'Photo evidence (C4)', 'confidence': 0.9}
+[Tool save_note] {"saved": {"id": 7, "kind": "clue", "text": "Samosa crumb trail leads from counter to the Library Return Desk book-drop slot.", "source": "Photo evidence (C4)", "confidence": 0.9, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls check_alibi -> {'suspect': 'Librarian Loss'}
+[Tool check_alibi] {"suspect": "Librarian Loss", "place": "Library", "confirmed_from": "12:45", "confirmed_until": "13:10", "source": "Library card-gate exit scan"}
+[Byte] calls travel_time -> {'place': 'Library'}
+[Tool travel_time] {"place": "Library", "minutes_on_foot": 8, "scene": "Cafeteria"}
+[Byte] calls add_minutes -> {'time_str': '13:10', 'minutes': 8}
+[Tool add_minutes] {"from": "13:10", "added_minutes": 8, "result": "13:18"}
+[Byte] calls save_note -> {'kind': 'suspect_status', 'text': 'Librarian Loss: confirmed in Library until 13:10; 8-min walk -> earliest arrival 13:18, INSIDE the window. Could have done it.', 'source': 'Library gate log (C8) + travel_time + add_minutes', 'confidence': 0.9}
+[Tool save_note] {"saved": {"id": 8, "kind": "suspect_status", "text": "Librarian Loss: confirmed in Library until 13:10; 8-min walk -> earliest arrival 13:18, INSIDE the window. Could have done it.", "source": "Library gate log (C8) + travel_time + add_minutes", "confidence": 0.9, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls check_alibi -> {'suspect': 'Janitor Epoch'}
+[Tool check_alibi] {"suspect": "Janitor Epoch", "place": "Hall C", "confirmed_from": "12:50", "confirmed_until": "13:30", "source": "Floor-robot camera"}
+[Byte] calls travel_time -> {'place': 'Hall C'}
+[Tool travel_time] {"place": "Hall C", "minutes_on_foot": 4, "scene": "Cafeteria"}
+[Byte] calls add_minutes -> {'time_str': '13:30', 'minutes': 4}
+[Tool add_minutes] {"from": "13:30", "added_minutes": 4, "result": "13:34"}
+[Byte] calls save_note -> {'kind': 'suspect_status', 'text': 'Janitor Epoch RULED OUT: confirmed in Hall C until 13:30; 4-min walk -> earliest arrival 13:34, after the window.', 'source': 'Floor-robot camera (C9)', 'confidence': 0.95}
+[Tool save_note] {"saved": {"id": 9, "kind": "suspect_status", "text": "Janitor Epoch RULED OUT: confirmed in Hall C until 13:30; 4-min walk -> earliest arrival 13:34, after the window.", "source": "Floor-robot camera (C9)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] FINAL REPORT - The Case of the Vanished Samosa Tray
+Theft window: 13:00-13:30 (CCTV froze 13:00, tray missing at 13:30).
+
+SUSPECT          LAST CONFIRMED      TRAVEL  EARLIEST ARRIVAL  COULD DO IT?
+Prof. Pixel      Lecture Hall B      10 min  13:55             NO  (C7)
+                 until 13:45
+Chef Tensor      Kitchen             2 min   13:37             NO  (C6)
+                 until 13:35
+Gardener         Garden              5 min   13:33             NO  (C5)
+Gradient         until 13:28
+Librarian Loss   Library             8 min   13:18             YES (C4, C8)
+                 until 13:10
+Janitor Epoch    Hall C              4 min   13:34             NO  (C9)
+                 until 13:30
+
+VERDICT: Librarian Loss took the tray. Confidence: 0.85.
+Only she could physically reach the Cafeteria inside the window: free at
+13:10, 8-minute walk, earliest arrival 13:18. The decoded note said
+"CRUMBS LEAD TO A QUIET PLACE" and the crumb trail leads to the Library
+book-drop slot - her own turf, quiet, no scan after 13:10.
+
+TRAIL: C1 (window) -> C3 (cipher note) -> decode: "crumbs lead to a quiet
+place" -> C4 (crumb trail to Library) -> C8 (Loss leaves Library 13:10,
+no scan after) -> arrival math 13:10+8=13:18 -> alibi checks rule out
+the other four (C5, C6, C7, C9).
+
+DOUBTS: The tray itself was not found in the Library. If a scan shows
+Loss re-entering without it, or if the CCTV freeze proves to be an
+inside job, the verdict weakens. Confidence stays below 1.0 on purpose.
+
+--- AFTER THE VERDICT: the anonymous tip arrives ---
+
+[You] A late clue arrives: Anonymous caller: 'I definitely saw the Gardener near the cafeteria at 13:15!' Re-open the case.
+[Byte] calls save_note -> {'kind': 'clue', 'text': 'UNVERIFIED anonymous tip: caller claims the Gardener was near the cafeteria at 13:15.', 'source': 'Anonymous phone call (T1)', 'confidence': 0.2}
+[Tool save_note] {"saved": {"id": 10, "kind": "clue", "text": "UNVERIFIED anonymous tip: caller claims the Gardener was near the cafeteria at 13:15.", "source": "Anonymous phone call (T1)", "confidence": 0.2, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}}
+[Byte] calls recall_notes -> {'keyword': 'Gardener'}
+[Tool recall_notes] {"notes": [{"id": 2, "kind": "suspect_status", "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.", "source": "Sprinkler controller log (C5)", "confidence": 0.95, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}, {"id": 10, "kind": "clue", "text": "UNVERIFIED anonymous tip: caller claims the Gardener was near the cafeteria at 13:15.", "source": "Anonymous phone call (T1)", "confidence": 0.2, "status": "active", "retract_reason": null, "timestamp": "2026-11-28T20:58:14"}], "count": 2}
+[Byte] New tip logged: kind=clue, confidence 0.20, marked
+UNVERIFIED anonymous phone call - well below the notebook's sensor-log
+notes (0.95).
+
+WEIGHING THE SOURCES (my trust policy):
+1. Sensor/camera logs and physical evidence (C5 sprinkler log: Gardener
+   in the garden until 13:28) - high reliability.
+2. Eyewitnesses with identity - medium.
+3. Anonymous tips - low. No identity, no corroboration, contradicts a
+   high-reliability controller log.
+
+DECISION: the verdict STANDS. The tip claims the Gardener was near the
+cafeteria at 13:15, but the sprinkler controller logged him watering
+the rose garden continuously until 13:28, and his confirmed arrival
+at the Cafeteria could be no earlier than 13:33 - after the window.
+One anonymous voice does not outrank a machine log. The note stays in
+the notebook, unretracted, as a low-confidence record - if independent
+evidence ever corroborates it, I will revisit the case. Herring
+spotted twice, partner.

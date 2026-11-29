@@ -1,0 +1,29 @@
+========================================================================
+LEVEL 1 - The Toolsmith's Workshop (tool vs no-tool proof)
+========================================================================
+PART A - each gadget alone (unit tests)
+------------------------------------------------------------------------
+search_clue('mud')      -> C2 Muddy footprints (garden-style loam soil) were found beside  ...
+decode_message(...)     -> CRUMBS LEAD
+check_alibi('chef tensor') -> confirmed until 13:35
+check_alibi(bad input)  -> Unknown suspect 'Sherlock Holmes'. | valid: ['Prof. Pixel', 'Chef Tensor', 'Gardener Gradient', 'Librarian Loss', 'Janitor Epoch']
+travel_time('Library')  -> 8 minutes
+travel_time('Mars')     -> Unknown place 'Mars'. | valid: ['Kitchen', 'Hall C', 'Garden', 'Library', 'Lecture Hall B']
+add_minutes('13:10', 8) -> 13:18
+
+PART B - through the agent: 'What does the secret note say?'
+------------------------------------------------------------------------
+
+[You] What does the secret note say?
+[Byte] calls search_clue -> {'keyword': 'cipher'}
+[Tool search_clue] {"matches": [{"id": "C3", "text": "A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH", "source": "Evidence bag #3", "reliability": "high"}], "count": 1}
+[Byte] calls decode_message -> {'text': 'FUXPEV OHDG WR D TXLHW SODFH', 'shift': 3}
+[Tool decode_message] {"cipher": "FUXPEV OHDG WR D TXLHW SODFH", "shift": 3, "decoded": "CRUMBS LEAD TO A QUIET PLACE"}
+[Byte] The note is a Caesar cipher, shift 3. Decoded it reads: "CRUMBS LEAD TO A QUIET PLACE" - the thief left a crumb trail.
+
+PART C - through the agent: 'What is a Caesar cipher?' (NO tool expected)
+------------------------------------------------------------------------
+
+[You] What is a Caesar cipher?
+[Byte] A Caesar cipher is a substitution cipher where each letter is shifted a fixed number of places in the alphabet - general knowledge, so no gadgets needed, partner.
+[proof] tool calls used for the general-knowledge question: 2

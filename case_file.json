@@ -1,0 +1,171 @@
+{
+  "case_title": "The Case of the Vanished Samosa Tray",
+  "scene": "Cafeteria",
+  "suspects": [
+    "Prof. Pixel",
+    "Chef Tensor",
+    "Gardener Gradient",
+    "Librarian Loss",
+    "Janitor Epoch"
+  ],
+  "travel_minutes_to_scene": {
+    "Kitchen": 2,
+    "Hall C": 4,
+    "Garden": 5,
+    "Library": 8,
+    "Lecture Hall B": 10
+  },
+  "alibis": {
+    "Prof. Pixel": {
+      "place": "Lecture Hall B",
+      "confirmed_from": "12:30",
+      "confirmed_until": "13:45",
+      "source": "Class camera + QR attendance"
+    },
+    "Chef Tensor": {
+      "place": "Kitchen",
+      "confirmed_from": "12:00",
+      "confirmed_until": "13:35",
+      "source": "Steam-room camera"
+    },
+    "Gardener Gradient": {
+      "place": "Garden",
+      "confirmed_from": "12:00",
+      "confirmed_until": "13:28",
+      "source": "Sprinkler controller log"
+    },
+    "Librarian Loss": {
+      "place": "Library",
+      "confirmed_from": "12:45",
+      "confirmed_until": "13:10",
+      "source": "Library card-gate exit scan"
+    },
+    "Janitor Epoch": {
+      "place": "Hall C",
+      "confirmed_from": "12:50",
+      "confirmed_until": "13:30",
+      "source": "Floor-robot camera"
+    }
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "keywords": [
+        "cctv",
+        "camera",
+        "time",
+        "window"
+      ],
+      "text": "Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.",
+      "source": "Cafeteria CCTV",
+      "reliability": "high"
+    },
+    {
+      "id": "C2",
+      "keywords": [
+        "footprints",
+        "mud",
+        "soil"
+      ],
+      "text": "Muddy footprints (garden-style loam soil) were found beside the counter.",
+      "source": "Forensic swab",
+      "reliability": "medium"
+    },
+    {
+      "id": "C3",
+      "keywords": [
+        "note",
+        "message",
+        "paper",
+        "cipher"
+      ],
+      "text": "A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH",
+      "source": "Evidence bag #3",
+      "reliability": "high"
+    },
+    {
+      "id": "C4",
+      "keywords": [
+        "crumbs",
+        "trail",
+        "samosa"
+      ],
+      "text": "A trail of samosa crumbs leads from the counter to the Library Return Desk book-drop slot.",
+      "source": "Photo evidence",
+      "reliability": "high"
+    },
+    {
+      "id": "C5",
+      "keywords": [
+        "sprinkler",
+        "garden",
+        "gardener",
+        "watering"
+      ],
+      "text": "The sprinkler controller log shows the rose garden being watered continuously until 13:28 (Gardener Gradient's shift).",
+      "source": "Sprinkler controller log",
+      "reliability": "high"
+    },
+    {
+      "id": "C6",
+      "keywords": [
+        "steam",
+        "kitchen",
+        "chef"
+      ],
+      "text": "The kitchen steam-room camera shows Chef Tensor working at the stoves from 12:00 to 13:35.",
+      "source": "Steam-room camera",
+      "reliability": "high"
+    },
+    {
+      "id": "C7",
+      "keywords": [
+        "attendance",
+        "qr",
+        "lecture",
+        "professor"
+      ],
+      "text": "Lecture Hall B's QR attendance and class camera place Prof. Pixel in the room from 12:30 to 13:45.",
+      "source": "Class camera + QR log",
+      "reliability": "high"
+    },
+    {
+      "id": "C8",
+      "keywords": [
+        "card",
+        "gate",
+        "library",
+        "librarian"
+      ],
+      "text": "The library card-gate recorded Librarian Loss leaving the Library at 13:10. There is no scan after that.",
+      "source": "Library gate log",
+      "reliability": "high"
+    },
+    {
+      "id": "C9",
+      "keywords": [
+        "robot",
+        "mop",
+        "hall",
+        "janitor",
+        "floor"
+      ],
+      "text": "The floor-cleaning robot's camera shows Janitor Epoch mopping Hall C from 12:50 to 13:30.",
+      "source": "Floor-robot camera",
+      "reliability": "high"
+    }
+  ],
+  "late_clues": [
+    {
+      "id": "T1",
+      "keywords": [
+        "tip",
+        "anonymous",
+        "rumour"
+      ],
+      "text": "Anonymous caller: \"I definitely saw the Gardener near the cafeteria at 13:15!\"",
+      "source": "Anonymous phone call",
+      "reliability": "low"
+    }
+  ]
+}

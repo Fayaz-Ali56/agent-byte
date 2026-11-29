@@ -1,0 +1,104 @@
+{
+  "notes": [
+    {
+      "id": 1,
+      "kind": "hypothesis",
+      "text": "RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.",
+      "source": "Forensic swab (clue C2, medium reliability)",
+      "confidence": 0.4,
+      "status": "retracted",
+      "retract_reason": "Sprinkler controller log (C5, high reliability) confirms the Gardener watered the garden continuously until 13:28, and his alibi confirms him there. The footprints are loam soil anyone could track in; the physical evidence outranks a hunch.",
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 2,
+      "kind": "suspect_status",
+      "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.",
+      "source": "Sprinkler controller log (C5)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 3,
+      "kind": "suspect_status",
+      "text": "Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.",
+      "source": "Steam-room camera (C6)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 4,
+      "kind": "suspect_status",
+      "text": "Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.",
+      "source": "Class camera + QR log (C7)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 5,
+      "kind": "clue",
+      "text": "Theft window is 13:00-13:30 (CCTV froze 13:00, tray missing at 13:30).",
+      "source": "Cafeteria CCTV (C1)",
+      "confidence": 0.9,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 6,
+      "kind": "clue",
+      "text": "Decoded note: 'CRUMBS LEAD TO A QUIET PLACE'.",
+      "source": "Evidence bag #3 (C3), decoded with decode_message",
+      "confidence": 0.9,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 7,
+      "kind": "clue",
+      "text": "Samosa crumb trail leads from counter to the Library Return Desk book-drop slot.",
+      "source": "Photo evidence (C4)",
+      "confidence": 0.9,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 8,
+      "kind": "suspect_status",
+      "text": "Librarian Loss: confirmed in Library until 13:10; 8-min walk -> earliest arrival 13:18, INSIDE the window. Could have done it.",
+      "source": "Library gate log (C8) + travel_time + add_minutes",
+      "confidence": 0.9,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 9,
+      "kind": "suspect_status",
+      "text": "Janitor Epoch RULED OUT: confirmed in Hall C until 13:30; 4-min walk -> earliest arrival 13:34, after the window.",
+      "source": "Floor-robot camera (C9)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 10,
+      "kind": "clue",
+      "text": "UNVERIFIED anonymous tip: caller claims the Gardener was near the cafeteria at 13:15.",
+      "source": "Anonymous phone call (T1)",
+      "confidence": 0.2,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "id": 1,
+      "kind": "hypothesis",
+      "text": "RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.",
+      "source": "Forensic swab (clue C2, medium reliability)",
+      "confidence": 0.4,
+      "status": "retracted",
+      "retract_reason": "Sprinkler controller log (C5, high reliability) confirms the Gardener watered the garden continuously until 13:28, and his alibi confirms him there. The footprints are loam soil anyone could track in; the physical evidence outranks a hunch.",
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 2,
+      "kind": "suspect_status",
+      "text": "Gardener Gradient RULED OUT: sprinkler log + alibi confirm the Garden until 13:28; +5 min walk = earliest 13:33, after the window.",
+      "source": "Sprinkler controller log (C5)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 3,
+      "kind": "suspect_status",
+      "text": "Chef Tensor RULED OUT: confirmed in Kitchen until 13:35; +2 min walk = earliest 13:37, after the window.",
+      "source": "Steam-room camera (C6)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    },
+    {
+      "id": 4,
+      "kind": "suspect_status",
+      "text": "Prof. Pixel RULED OUT: confirmed in Lecture Hall B until 13:45; +10 min walk = earliest 13:55, after the window.",
+      "source": "Class camera + QR log (C7)",
+      "confidence": 0.95,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    }
+  ]
+}

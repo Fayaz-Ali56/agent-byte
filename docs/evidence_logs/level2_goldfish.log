@@ -1,0 +1,91 @@
+========================================================================
+LEVEL 2 - The Forgetful Detective (Goldfish Test)
+========================================================================
+RUN A - no memory (goldfish mode, only newest message sent)
+------------------------------------------------------------------------
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] A suspect? We have not discussed anyone yet - who do you mean? (memory failure)
+
+[You] Who have we ruled out so far?
+[Byte] Ruled out? This is the first thing you have asked me - I have no record of any suspects. (memory failure)
+Q: Check Prof. Pixel's alibi.
+A: Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+Q: So, is he still a suspect?
+A: A suspect? We have not discussed anyone yet - who do you mean? (memory failure)
+
+Q: Who have we ruled out so far?
+A: Ruled out? This is the first thing you have asked me - I have no record of any suspects. (memory failure)
+
+RUN B - short-term memory: sweep N for the smallest passing value
+------------------------------------------------------------------------
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] A suspect? We have not discussed anyone yet - who do you mean? (memory failure)
+
+[You] Who have we ruled out so far?
+[Byte] Ruled out? This is the first thing you have asked me - I have no record of any suspects. (memory failure)
+N=2: FAIL  | Q2: A suspect? We have not discussed anyone yet - who do yo...
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] No - given the camera record placing him in Lecture Hall B until 13:45, plus the 10-minute walk, he is ruled out.
+
+[You] Who have we ruled out so far?
+[Byte] Ruled out? This is the first thing you have asked me - I have no record of any suspects. (memory failure)
+N=3: FAIL  | Q2: No - given the camera record placing him in Lecture Hal...
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] No - given the camera record placing him in Lecture Hall B until 13:45, plus the 10-minute walk, he is ruled out.
+
+[You] Who have we ruled out so far?
+[Byte] So far we have ruled out Prof. Pixel (alibi: Lecture Hall B until 13:45). No one else yet.
+N=4: PASS  | Q2: No - given the camera record placing him in Lecture Hal...
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] No - given the camera record placing him in Lecture Hall B until 13:45, plus the 10-minute walk, he is ruled out.
+
+[You] Who have we ruled out so far?
+[Byte] So far we have ruled out Prof. Pixel (alibi: Lecture Hall B until 13:45). No one else yet.
+N=6: PASS  | Q2: No - given the camera record placing him in Lecture Hal...
+
+[You] Check Prof. Pixel's alibi.
+[Byte] calls check_alibi -> {'suspect': 'Prof. Pixel'}
+[Tool check_alibi] {"suspect": "Prof. Pixel", "place": "Lecture Hall B", "confirmed_from": "12:30", "confirmed_until": "13:45", "source": "Class camera + QR attendance"}
+[Byte] Prof. Pixel was confirmed in Lecture Hall B from 12:30 to 13:45 (class camera + QR attendance). He is RULED OUT - he could not reach the Cafeteria before the window closed. (Pixel ruled out so far.)
+
+[You] So, is he still a suspect?
+[Byte] No - given the camera record placing him in Lecture Hall B until 13:45, plus the 10-minute walk, he is ruled out.
+
+[You] Who have we ruled out so far?
+[Byte] So far we have ruled out Prof. Pixel (alibi: Lecture Hall B until 13:45). No one else yet.
+N=8: PASS  | Q2: No - given the camera record placing him in Lecture Hal...
+
+Smallest passing N = 4.
+MEMORY STRATEGY CHOSEN: sliding window of the last N=8 messages.
+Justification: N=4 is the smallest that passes, but one tool exchange costs 4 messages (question + tool call + tool result + answer), so N=4 keeps barely half a turn. N=8 keeps the last two turns intact - the cheapest buffer that survives a full tool-using exchange. What we trade away: tokens, cost and a little latency grow with N, and events older than 8 messages fall out of short-term memory (that is what the notebook is for). Keeping EVERYTHING forever would bloat every call, slow the agent and eventually overflow the context window.

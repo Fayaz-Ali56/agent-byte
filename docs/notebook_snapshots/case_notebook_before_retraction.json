@@ -1,0 +1,14 @@
+{
+  "notes": [
+    {
+      "id": 1,
+      "kind": "hypothesis",
+      "text": "RED HERRING HYPOTHESIS: muddy garden-style footprints beside the counter suggest Gardener Gradient.",
+      "source": "Forensic swab (clue C2, medium reliability)",
+      "confidence": 0.4,
+      "status": "active",
+      "retract_reason": null,
+      "timestamp": "2026-11-28T20:58:14"
+    }
+  ]
+}
