@@ -229,7 +229,6 @@ one thing I would improve next.
 
 <img width="729" height="1013" alt="image" src="https://github.com/user-attachments/assets/09d0a7aa-265d-4046-bce6-410f30a2947e" />
 
-*(Also distributed as a PDF inside the assignment package.)*
 
 ## 🔭 Roadmap — the one thing I would improve
 
