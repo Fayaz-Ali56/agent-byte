@@ -227,7 +227,7 @@ Same code, same prompts, same memory; only the data changed.
 The full one-page design: loop diagram, gadget belt, memory design, trust policy, and the
 one thing I would improve next.
 
-<img src="assets/design\_card.png" alt="Agent Byte design card" width="70%">
+<img width="729" height="1013" alt="image" src="https://github.com/user-attachments/assets/09d0a7aa-265d-4046-bce6-410f30a2947e" />
 
 *(Also distributed as a PDF inside the assignment package.)*
 
