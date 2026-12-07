@@ -259,6 +259,8 @@ The full one-page design: loop diagram, gadget belt, memory design, trust policy
 one thing I would improve next.
 
 <img src="assets/design_card.png" alt="Agent Byte design card" width="70%">
+=======
+<img width="729" height="1013" alt="image" src="https://github.com/user-attachments/assets/09d0a7aa-265d-4046-bce6-410f30a2947e" />
 
 
 ## 🔭 Roadmap — the one thing I would improve
