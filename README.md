@@ -1,6 +1,7 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="Agent Byte banner" width="100%">
+<img width="953" height="440" alt="image" src="https://github.com/user-attachments/assets/3eae01d8-8904-4418-b8c2-2ea177f7165e" />
+
 
 **A detective agent that solves a cafeteria theft using tools, short-term memory, and a persistent case notebook — built from scratch on the agentic loop.**
 
@@ -259,8 +260,6 @@ The full one-page design: loop diagram, gadget belt, memory design, trust policy
 one thing I would improve next.
 
 <img src="assets/design_card.png" alt="Agent Byte design card" width="70%">
-=======
-<img width="729" height="1013" alt="image" src="https://github.com/user-attachments/assets/09d0a7aa-265d-4046-bce6-410f30a2947e" />
 
 
 ## 🔭 Roadmap — the one thing I would improve
