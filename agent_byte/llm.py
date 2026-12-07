@@ -11,6 +11,7 @@ Two interchangeable brains:
 """
 from __future__ import annotations
 
+import ast
 import json
 import os
 from dataclasses import dataclass, field
@@ -94,6 +95,14 @@ class GeminiClient:
         # translate our message list into genai Content objects
         contents = []
         pending_tool_calls = {}   # call_id -> name
+        # The short-term buffer is a sliding window, so it can start in the
+        # middle of an exchange (a tool result with no call before it). Gemini
+        # rejects that, so begin the history at the first user message.
+        first_user = next((i for i, m in enumerate(messages)
+                           if m["role"] == "user"), None)
+        if first_user is not None:
+            messages = [m for i, m in enumerate(messages)
+                        if m["role"] == "system" or i >= first_user]
         for m in messages:
             if m["role"] == "system":
                 continue  # system prompt is set via config below
@@ -101,21 +110,26 @@ class GeminiClient:
                 # find the most recent unmatched assistant tool-call name
                 name = next(reversed(pending_tool_calls.values()), "tool")
                 contents.append(types.Content(
-                    role="tool",
+                    role="user",   # Gemini: function results go back as "user"
                     parts=[types.Part.from_function_response(
                         name=name, response={"result": m["content"]})]))
             else:
                 text = m["content"]
-                if text.startswith("[calls ") and "]" in text:
-                    head = text[len("[calls "):text.index("]")]
+                if text.startswith("[calls ") and text.endswith(")]"):
+                    head = text[len("[calls "):-1]          # name(args)
                     name, _, argstr = head.partition("(")
+                    argstr = argstr[:-1]                      # drop the final ")"
+                    try:
+                        call_args = json.loads(argstr) if argstr else {}
+                    except json.JSONDecodeError:              # older python-repr logs
+                        call_args = ast.literal_eval(argstr)
                     call_id = f"call_{len(pending_tool_calls)}"
                     pending_tool_calls[call_id] = name.strip()
                     contents.append(types.Content(
                         role="model",
                         parts=[types.Part.from_function_call(
                             name=name.strip(),
-                            arguments=json.loads(argstr.rstrip(")")))]))
+                            args=call_args)]))
                 else:
                     role = "model" if m["role"] == "assistant" else "user"
                     contents.append(types.Content(

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Byte — Detective Web Interface</title>
+  <meta name="description" content="A cinematic local web interface for Agent Byte, the tool-using detective AI agent." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="scanlines"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span class="radar-ring"></span>
+        <span class="radar-dot"></span>
+      </div>
+      <div>
+        <p class="eyebrow">Detective Agent</p>
+        <h1>Agent Byte</h1>
+      </div>
+    </div>
+
+    <div class="top-actions" aria-label="Interface controls">
+      <label class="control">
+        <span>Case</span>
+        <select id="caseSelect" aria-label="Choose case file">
+          <option value="case_file.json">Case A — Vanished Tray</option>
+          <option value="case_b.json">Case B — Master Key</option>
+        </select>
+      </label>
+
+      <label class="control">
+        <span>Brain</span>
+        <select id="modeSelect" aria-label="Choose brain mode">
+          <option value="auto">Auto</option>
+          <option value="gemini">Gemini Live</option>
+          <option value="offline">Offline Demo</option>
+        </select>
+      </label>
+
+      <div id="brainPill" class="status-pill"><span></span>Connecting</div>
+      <button id="exportBtn" class="ghost-button" type="button">Export notebook</button>
+      <button id="resetBtn" class="danger-button" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="case-panel panel">
+      <section class="case-hero">
+        <div class="case-icon" aria-hidden="true">🕵️</div>
+        <div>
+          <p class="eyebrow">Current investigation</p>
+          <h2 id="caseTitle">Loading case…</h2>
+          <p id="caseScene" class="muted">Scene: —</p>
+        </div>
+      </section>
+
+      <section class="case-stats" aria-label="Case statistics">
+        <div class="stat-card">
+          <strong id="suspectCount">0</strong>
+          <span>Suspects</span>
+        </div>
+        <div class="stat-card">
+          <strong id="clueCount">0</strong>
+          <span>Clues</span>
+        </div>
+        <div class="stat-card">
+          <strong id="activeNoteCount">0</strong>
+          <span>Notes</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h3>Suspect board</h3>
+          <span class="mini-label">click to interrogate</span>
+        </div>
+        <div id="suspectList" class="suspect-list"></div>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h3>Evidence locker</h3>
+          <span class="mini-label" id="evidenceCount">—</span>
+        </div>
+        <div id="clueList" class="clue-list"></div>
+      </section>
+    </aside>
+
+    <section class="chat-panel panel">
+      <div class="chat-header">
+        <div>
+          <p class="eyebrow">Live agent loop</p>
+          <h2>Investigation Console</h2>
+        </div>
+        <div class="loop-badge">think → act → observe → remember → report</div>
+      </div>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <div id="transcript" class="transcript" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-orbit"></div>
+          <h3>The detective is ready.</h3>
+          <p>Ask Agent Byte to inspect the evidence, verify alibis, or deliver a final accusation.</p>
+        </div>
+      </div>
+
+      <div class="quick-actions" aria-label="Quick investigation prompts">
+        <button type="button" data-prompt="Agent Byte, solve the case and show the evidence.">⚡ Solve the case</button>
+        <button type="button" data-prompt="Decode the folded note.">🔐 Decode note</button>
+        <button type="button" data-prompt="Check the alibi of Librarian Loss.">🧾 Check alibi</button>
+        <button type="button" data-prompt="Show me your notebook.">📓 Show notebook</button>
+      </div>
+
+      <form id="chatForm" class="composer">
+        <textarea id="messageInput" rows="2" maxlength="4000" placeholder="Ask Agent Byte… e.g. Who took the samosa tray?"></textarea>
+        <button id="sendBtn" class="send-button" type="submit">
+          <span>Send</span>
+          <span class="send-icon" aria-hidden="true">➜</span>
+        </button>
+      </form>
+    </section>
+
+    <aside class="notebook-panel panel">
+      <div class="notebook-header">
+        <div>
+          <p class="eyebrow">Long-term memory</p>
+          <h2>Case Notebook</h2>
+        </div>
+        <div class="notebook-score">
+          <strong id="avgConfidence">0.00</strong>
+          <span>avg confidence</span>
+        </div>
+      </div>
+
+      <div class="memory-legend">
+        <div><span class="legend-dot active"></span><strong id="activeLegend">0</strong> active</div>
+        <div><span class="legend-dot retracted"></span><strong id="retractedLegend">0</strong> retracted</div>
+      </div>
+
+      <div class="notebook-tabs" role="tablist" aria-label="Notebook filters">
+        <button class="tab active" type="button" data-filter="all">All</button>
+        <button class="tab" type="button" data-filter="active">Active</button>
+        <button class="tab" type="button" data-filter="retracted">Retracted</button>
+      </div>
+
+      <div id="notebookList" class="notebook-list"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

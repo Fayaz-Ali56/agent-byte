@@ -2,7 +2,7 @@
 
 Every tool is a plain Python function that reads ONLY from case_file.json.
 No suspect names, times or clues are hard-coded anywhere in this file,
-so the whole belt keeps working when the instructor swaps in Case B.
+so the whole belt keeps working when a different case file (Case B) is swapped in.
 """
 from __future__ import annotations
 

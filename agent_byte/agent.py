@@ -186,7 +186,7 @@ class AgentByte:
                 for call in resp.tool_calls:
                     spec = next(s for s in self.belt if s.name == call["name"])
                     self.buffer.add("assistant",
-                                    f"[calls {call['name']}({call['arguments']})]")
+                                    f"[calls {call['name']}({json.dumps(call['arguments'], ensure_ascii=False)})]")
                     self.log(f"[Byte] calls {call['name']} -> {call['arguments']}")
                     try:
                         result = spec.function(**call["arguments"])

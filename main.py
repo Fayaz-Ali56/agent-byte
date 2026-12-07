@@ -6,6 +6,7 @@ Usage:
                                        with the scripted brain (no key needed)
     python main.py --demo level1       re-run one evidence demo (level1..4)
     python main.py --case case_b.json  point at a different case file (Case B)
+    python main.py --web               launch the web interface (same as run_web.py)
 """
 from __future__ import annotations
 
@@ -66,8 +67,13 @@ if __name__ == "__main__":
     ap.add_argument("--mock", action="store_true", help="offline scripted brain")
     ap.add_argument("--demo", choices=["level1", "level2", "level3", "level4"])
     ap.add_argument("--case", help="path to a different case_file.json (Case B)")
+    ap.add_argument("--web", action="store_true", help="launch the web interface")
+    ap.add_argument("--port", type=int, default=8000, help="port for --web (default 8000)")
     args = ap.parse_args()
-    if args.demo:
+    if args.web:
+        from web_app.server import run
+        run(port=args.port, open_browser=True)
+    elif args.demo:
         run_demos(args.demo)
     elif args.mock:
         offline_run()
