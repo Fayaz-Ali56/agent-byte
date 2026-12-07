@@ -57,26 +57,13 @@ and a final live accusation built from evidence — not vibes.
 ## 🚀 Quickstart
 
 ```bash
-git clone https://github.com/<you>/agent-byte.git
+git clone https://github.com/Fayaz-Ali56/agent-byte.git
 cd agent-byte
 pip install -r requirements.txt
 
-cp .env.example .env        # paste your GEMINI_API_KEY (aistudio.google.com — free tier)
+cp .env.example .env    
 
-python main.py              # live chat with Agent Byte (Gemini function calling)
-```
-
-No key? Everything still runs offline:
-
-```bash
-python main.py --mock              # full investigation, scripted brain, zero network
-python main.py --demo level1       # re-run any evidence demo: level1 .. level4
-```
-
-Swap in a different case (the demo-day surprise):
-
-```bash
-python main.py --case case_b.json  # a different culprit — no code changes at all
+python main.py  
 ```
 
 Example session (live mode):
@@ -97,8 +84,8 @@ A cinematic browser UI for the same agent — suspect board, evidence locker, li
 transcript and a notebook panel that updates as Byte saves and retracts notes.
 
 ```bash
-python run_web.py            # then open http://127.0.0.1:8000
-python run_web.py --open     # same, and opens your browser for you
+python run_web.py 
+python run_web.py --open 
 python run_web.py --port 9000
 python main.py --web         # equivalent, via the main entry point
 python -m web_app            # also equivalent
